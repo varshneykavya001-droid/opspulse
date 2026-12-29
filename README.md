@@ -2,7 +2,7 @@
 
 Interactive operations analytics & SLA management dashboard built for real-world service workflows: tracking SLA compliance, identifying hub/category bottlenecks, auditing partner performance, importing custom CSV logs, and generating executive SOP briefings.
 
-**Built by [Kavya Varshney](https://www.linkedin.com/in/kavya-varshney-56456a331/)** · [Portfolio](https://kavyavarshneyportfolio.netlify.app) · [RailBus Live](https://raibuslive.netlify.app)
+**Built by [Kavya Varshney](https://www.linkedin.com/in/kavyavarshney/)** · [Portfolio](https://kavyavarshneyportfolio.netlify.app) · [RailBus Live](https://raibuslive.netlify.app)
 
 ## Features
 
