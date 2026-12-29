@@ -201,7 +201,7 @@ export function NewTicketModal({
               <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Hours</label>
               <input
                 type="number"
-                step="0.5"
+                step="0.1"
                 min="0.1"
                 value={resolutionHours}
                 onChange={(e) => setResolutionHours(e.target.value)}
