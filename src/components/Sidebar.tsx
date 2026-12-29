@@ -188,7 +188,7 @@ export function Sidebar({
             </a>
             <span>·</span>
             <a
-              href="https://www.linkedin.com/in/kavya-varshney-56456a331/"
+              href="https://www.linkedin.com/in/kavyavarshney/"
               target="_blank"
               rel="noreferrer"
               className="text-brand-700 dark:text-brand-200 hover:underline font-medium"
