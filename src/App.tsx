@@ -324,7 +324,7 @@ export default function App() {
             <KpiCard
               label="SLA Compliance Rate"
               value={`${kpi.slaCompliancePct}%`}
-              subtext={`${kpi.totalTickets - kpi.breachedCount} of ${kpi.totalTickets} within SLA`}
+              subtext={`${kpi.totalTickets - kpi.breachedCount}/${kpi.totalTickets} within SLA`}
               badge={kpi.slaCompliancePct >= 90 ? 'On Target' : `-${(90 - kpi.slaCompliancePct).toFixed(1)}% vs 90%`}
               tone={kpi.slaCompliancePct >= 90 ? 'emerald' : kpi.slaCompliancePct >= 80 ? 'amber' : 'rose'}
               icon={<CheckCircle2 className="h-5 w-5" />}
@@ -332,7 +332,7 @@ export default function App() {
             <KpiCard
               label="Breached / At Risk"
               value={`${kpi.breachedCount} / ${kpi.atRiskCount}`}
-              subtext={`${kpi.onTrackCount} on track · ${kpi.resolvedCount} resolved`}
+              subtext={`${kpi.onTrackCount} active · ${kpi.resolvedCount} done`}
               badge={kpi.breachedCount > 0 ? 'Action Needed' : 'Clear'}
               tone={kpi.breachedCount > 0 ? 'rose' : 'emerald'}
               icon={<AlertTriangle className="h-5 w-5" />}
@@ -340,7 +340,7 @@ export default function App() {
             <KpiCard
               label="Avg Resolution & CSAT"
               value={`${kpi.avgResolutionHours}h`}
-              subtext={`${kpi.activePartners} active field partners`}
+              subtext={`${kpi.activePartners} field partners`}
               badge={kpi.avgCsat > 0 ? `${kpi.avgCsat}★ CSAT` : 'No CSAT'}
               tone="brand"
               icon={kpi.avgCsat >= 4 ? <Star className="h-5 w-5" /> : <Clock className="h-5 w-5" />}
@@ -348,7 +348,7 @@ export default function App() {
             <KpiCard
               label="Order Value at Risk"
               value={formatInr(kpi.revenueAtRiskInr)}
-              subtext="Across breached & at-risk orders"
+              subtext="Breached & at-risk value"
               badge={`${kpi.breachedCount + kpi.atRiskCount} open risk`}
               tone={kpi.revenueAtRiskInr > 0 ? 'amber' : 'emerald'}
               icon={<IndianRupee className="h-5 w-5" />}
