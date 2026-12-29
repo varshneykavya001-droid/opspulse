@@ -79,34 +79,34 @@ export function TicketTable({ tickets, onSelectTicket, compact = false }: Ticket
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[820px] text-left text-xs">
+        <table className="w-full min-w-[740px] text-left text-xs">
           <thead className="bg-slate-50 dark:bg-slate-900/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
             <tr>
-              <th className="px-5 py-3">Ticket / Issue</th>
-              <th className="px-3 py-3">Hub &amp; Category</th>
-              <th className="px-3 py-3">Partner</th>
-              <th className="px-3 py-3">
+              <th className="pl-4 pr-2 py-3">Ticket / Issue</th>
+              <th className="px-2 py-3">Hub / Vertical</th>
+              <th className="px-2 py-3">Partner</th>
+              <th className="px-2 py-3">
                 <button type="button" onClick={() => toggleSort('priority')} className="inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-white">
                   Priority <ArrowUpDown className="h-3 w-3" />
                 </button>
               </th>
-              <th className="px-3 py-3">
+              <th className="px-2 py-3">
                 <button type="button" onClick={() => toggleSort('status')} className="inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-white">
-                  SLA Status <ArrowUpDown className="h-3 w-3" />
+                  Status <ArrowUpDown className="h-3 w-3" />
                 </button>
               </th>
-              <th className="px-3 py-3">
+              <th className="px-2 py-3">
                 <button type="button" onClick={() => toggleSort('resolutionHours')} className="inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-white">
-                  Res / Target <ArrowUpDown className="h-3 w-3" />
+                  Res / SLA <ArrowUpDown className="h-3 w-3" />
                 </button>
               </th>
-              <th className="px-3 py-3">CSAT</th>
-              <th className="px-3 py-3 text-right">
+              <th className="px-2 py-3">CSAT</th>
+              <th className="px-2 py-3 text-right">
                 <button type="button" onClick={() => toggleSort('orderValueInr')} className="inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-white">
                   Value <ArrowUpDown className="h-3 w-3" />
                 </button>
               </th>
-              <th className="px-5 py-3 text-right">
+              <th className="pl-2 pr-4 py-3 text-right">
                 <button type="button" onClick={() => toggleSort('createdAt')} className="inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-white">
                   Date <ArrowUpDown className="h-3 w-3" />
                 </button>
@@ -129,35 +129,35 @@ export function TicketTable({ tickets, onSelectTicket, compact = false }: Ticket
                     onClick={() => onSelectTicket(t)}
                     className="cursor-pointer hover:bg-slate-50/90 dark:hover:bg-slate-800/50 transition-colors"
                   >
-                    <td className="px-5 py-3.5 max-w-[260px]">
+                    <td className="pl-4 pr-2 py-3 max-w-[195px]">
                       <div className="font-semibold text-slate-900 dark:text-white tabular-nums">{t.id}</div>
                       <div className="text-slate-500 dark:text-slate-400 truncate mt-0.5">{t.issue}</div>
                     </td>
-                    <td className="px-3 py-3.5 whitespace-nowrap">
+                    <td className="px-2 py-3 whitespace-nowrap">
                       <div className="font-medium text-slate-800 dark:text-slate-200">{t.city}</div>
                       <div className="text-slate-400 text-[11px]">{t.category}</div>
                     </td>
-                    <td className="px-3 py-3.5 whitespace-nowrap text-slate-700 dark:text-slate-300 font-medium">
+                    <td className="px-2 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300 font-medium">
                       {t.partner}
                     </td>
-                    <td className="px-3 py-3.5 whitespace-nowrap">
+                    <td className="px-2 py-3 whitespace-nowrap">
                       <span className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-medium">
                         <span className={`h-2 w-2 rounded-full ${PRIORITY_DOT[t.priority]}`} />
                         {t.priority}
                       </span>
                     </td>
-                    <td className="px-3 py-3.5 whitespace-nowrap">
-                      <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${STATUS_BADGE[t.status]}`}>
+                    <td className="px-2 py-3 whitespace-nowrap">
+                      <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${STATUS_BADGE[t.status]}`}>
                         {t.status}
                       </span>
                     </td>
-                    <td className="px-3 py-3.5 whitespace-nowrap tabular-nums">
+                    <td className="px-2 py-3 whitespace-nowrap tabular-nums">
                       <span className={overTarget ? 'font-semibold text-rose-600 dark:text-rose-400' : 'text-slate-800 dark:text-slate-200 font-medium'}>
                         {t.resolutionHours}h
                       </span>
                       <span className="text-slate-400"> / {t.slaTargetHours}h</span>
                     </td>
-                    <td className="px-3 py-3.5 whitespace-nowrap tabular-nums">
+                    <td className="px-2 py-3 whitespace-nowrap tabular-nums">
                       {t.csat !== null ? (
                         <span className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-slate-200">
                           <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
@@ -167,10 +167,10 @@ export function TicketTable({ tickets, onSelectTicket, compact = false }: Ticket
                         <span className="text-slate-400">—</span>
                       )}
                     </td>
-                    <td className="px-3 py-3.5 text-right whitespace-nowrap font-medium text-slate-800 dark:text-slate-200 tabular-nums">
+                    <td className="px-2 py-3 text-right whitespace-nowrap font-medium text-slate-800 dark:text-slate-200 tabular-nums">
                       {formatInr(t.orderValueInr)}
                     </td>
-                    <td className="px-5 py-3.5 text-right whitespace-nowrap text-slate-500 dark:text-slate-400 tabular-nums">
+                    <td className="pl-2 pr-4 py-3 text-right whitespace-nowrap text-slate-500 dark:text-slate-400 tabular-nums">
                       {t.createdAt}
                     </td>
                   </tr>
